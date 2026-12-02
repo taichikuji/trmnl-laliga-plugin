@@ -16,8 +16,9 @@ Previews render the current Liquid templates in Spanish with a synthetic active-
 
 ## States
 
-- **Active:** red answer, the source wording and football decoration
-- **Clear:** direct black answer with the source wording
+- **Above threshold:** yes when the source reports more than 10 distinct IPv4 addresses.
+- **Below threshold:** no, with the actual reported count.
+- **Unavailable:** a question mark and no count if the DNS lookup failed or was truncated.
 
 All states remain readable in grayscale. The layouts scale for TRMNL OG, BWRY, TRMNL X landscape and TRMNL X portrait.
 
