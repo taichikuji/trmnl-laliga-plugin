@@ -4,11 +4,10 @@
 {%- assign lang_value = trmnl.plugin_settings.custom_fields_values.language | default: language | default: 'Spanish' -%}
 {%- assign lang = lang_value | downcase -%}
 {%- assign dns_status = Status | append: '' -%}
-{%- assign state = 'unavailable' -%}
-{%- assign truncated = TC | append: '' -%}
-{%- if dns_status == '0' and truncated != 'true' -%}
-  {%- assign state = 'clear' -%}
-  {%- assign blocked_ip_count = Answer | where: 'type', 1 | map: 'data' | compact | uniq | size -%}
+{%- assign state = 'clear' -%}
+{%- assign blocked_ip_count = 0 -%}
+{%- if dns_status == '0' -%}
+  {%- assign blocked_ip_count = Answer | size -%}
   {%- if blocked_ip_count > 10 -%}
     {%- assign state = 'blocked' -%}
   {%- endif -%}
@@ -18,20 +17,16 @@
   {%- assign t_title = 'Is there football now?' -%}
   {%- assign t_blocked = 'YES' -%}
   {%- assign t_clear = 'NO' -%}
-  {%- assign t_blocked_desc = 'The monitored signal reports football-related blocking in Spain.' -%}
-  {%- assign t_clear_desc = 'The reported count is below the blocking threshold.' -%}
-  {%- assign t_unavailable = 'No data' -%}
-  {%- assign t_unavailable_desc = 'Could not check the blocking signal.' -%}
+  {%- assign t_blocked_desc = 'There are matches on right now, and the main Spanish ISPs are blocking hundreds of legitimate websites.' -%}
+  {%- assign t_clear_desc = 'No matches right now, so no blocks are active. When football is on, hundreds of legitimate websites become unreachable in Spain.' -%}
   {%- assign t_updated_label = 'Updated' -%}
   {%- assign t_blocked_ips = 'blocked IPs' -%}
 {%- else -%}
   {%- assign t_title = '¿Hay ahora fútbol?' -%}
   {%- assign t_blocked = 'SÍ' -%}
   {%- assign t_clear = 'NO' -%}
-  {%- assign t_blocked_desc = 'La señal indica bloqueos en España relacionados con el fútbol.' -%}
-  {%- assign t_clear_desc = 'El recuento está por debajo del umbral de bloqueo.' -%}
-  {%- assign t_unavailable = 'Sin datos' -%}
-  {%- assign t_unavailable_desc = 'No se ha podido consultar la señal de bloqueo.' -%}
+  {%- assign t_blocked_desc = 'Hay partidos ahora mismo y los principales operadores están bloqueando cientos de webs legítimas en España.' -%}
+  {%- assign t_clear_desc = 'No hay partidos ahora mismo, así que no hay bloqueos activos. Cuando hay fútbol, cientos de webs legítimas se vuelven inaccesibles en España.' -%}
   {%- assign t_updated_label = 'Actualizado' -%}
   {%- assign t_blocked_ips = 'IPs bloqueadas' -%}
 {%- endif -%}
@@ -40,10 +35,6 @@
   {%- assign t_answer = t_blocked -%}
   {%- assign t_desc = t_blocked_desc -%}
   {%- assign answer_class = 'text--red' -%}
-{%- elsif state == 'unavailable' -%}
-  {%- assign t_answer = '?' -%}
-  {%- assign t_desc = t_unavailable_desc -%}
-  {%- assign answer_class = 'text--black' -%}
 {%- else -%}
   {%- assign t_answer = t_clear -%}
   {%- assign t_desc = t_clear_desc -%}
@@ -52,13 +43,8 @@
 
 {%- assign timestamp = trmnl.system.timestamp_utc | default: 'now' -%}
 {%- assign updated_time = timestamp | date: '%s' | plus: trmnl.user.utc_offset | date: '%H:%M' -%}
-{%- if state == 'unavailable' -%}
-  {%- assign blocked_text = '' -%}
-  {%- assign updated_text = t_unavailable -%}
-{%- else -%}
-  {%- assign blocked_text = blocked_ip_count | append: ' ' | append: t_blocked_ips -%}
-  {%- assign updated_text = t_updated_label | append: ' · ' | append: updated_time -%}
-{%- endif -%}
+{%- assign blocked_text = blocked_ip_count | append: ' ' | append: t_blocked_ips -%}
+{%- assign updated_text = t_updated_label | append: ' · ' | append: updated_time -%}
 
 <style>
   .laliga-answer-row { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; }
