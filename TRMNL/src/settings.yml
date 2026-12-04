@@ -4,6 +4,7 @@
 ---
 description: Spanish football IP block status
 strategy: polling
+framework_version: '3.4.7'
 no_screen_padding: 'no'
 dark_mode: 'no'
 static_data: ''
