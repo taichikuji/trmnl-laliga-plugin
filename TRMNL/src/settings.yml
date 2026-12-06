@@ -2,7 +2,7 @@
 # Changes to this file will be overwritten by `trmnlp pull`.
 #
 ---
-description: Spanish football IP block status
+description: Live LaLiga IP blocks in Spain
 strategy: polling
 framework_version: '3.4.7'
 no_screen_padding: 'no'
