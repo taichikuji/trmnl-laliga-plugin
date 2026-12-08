@@ -41,10 +41,12 @@
   {%- assign answer_class = 'text--black' -%}
 {%- endif -%}
 
-{%- assign timestamp = trmnl.system.timestamp_utc | default: 'now' -%}
-{%- assign updated_time = timestamp | date: '%s' | plus: trmnl.user.utc_offset | date: '%H:%M' -%}
 {%- assign blocked_text = blocked_ip_count | append: ' ' | append: t_blocked_ips -%}
-{%- assign updated_text = t_updated_label | append: ' · ' | append: updated_time -%}
+{%- assign fetched_epoch = trmnl.plugin_settings.data_fetched_utc | date: '%s' | plus: 0 -%}
+{%- if fetched_epoch > 0 -%}
+  {%- assign updated_time = fetched_epoch | plus: trmnl.user.utc_offset | date: '%H:%M' -%}
+  {%- assign updated_text = t_updated_label | append: ' · ' | append: updated_time -%}
+{%- endif -%}
 
 <style>
   .laliga-answer-row { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; }
@@ -68,6 +70,6 @@
   <div class="title_bar">
     <img class="image image--adaptive w--7 h--7" src="data:image/svg+xml;base64,{{ svg_logo | base64_encode }}" alt="Football">
     <span class="title">{{ title }}</span>
-    <span class="instance" data-clamp="1">{{ update_time }}</span>
+    {% if update_time != blank %}<span class="instance" data-clamp="1">{{ update_time }}</span>{% endif %}
   </div>
 {% endtemplate %}
